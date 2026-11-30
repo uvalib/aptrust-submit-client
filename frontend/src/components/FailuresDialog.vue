@@ -1,31 +1,27 @@
 <template>
-   <Button size="small" severity="secondary" @click="showDialog = true" label="Details" iconPos="right"/>
-   <Dialog v-model:visible="showDialog" :modal="true" header="Submission Failures" >
-      <DataTable :value="submission.detail.failures" dataKey="id" 
-         stripedRows showGridlines responsiveLayout="scroll" :alwaysShowPaginator="false"
-         :lazy="false" :paginator="true" :rows="30" :totalRecords="submission.detail.failures.length"
-         paginatorTemplate="FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink RowsPerPageDropdown"
-         currentPageReportTemplate="{first} - {last} of {totalRecords}" paginatorPosition="both"
-      >
-         <Column field="createdAt" header="Timestamp">
-            <template #body="slotProps">
-               {{ $formatDateTime(slotProps.data.createdAt) }}
+   <UModal v-model:open="isOpen" :modal="true" :dismissible="false" :close="true" title="Submission Failures">
+      <UButton @click="isOpen = true" size="xs" color="secondary" label="Details"/>
+      <template #body>
+         <UTable :data="submission.detail.failures" :columns="columns" virtualize>
+            <template #createdAt-cell="{ row }">
+               {{ $formatDateTime(row.original.createdAt) }}
             </template>
-         </Column>
-         <Column field="failure" header="Failure" />
-      </DataTable>       
-   </Dialog>
+         </UTable>
+      </template>
+   </UModal>
 </template>
 
 <script setup>
-import Dialog from 'primevue/dialog'
 import { ref } from 'vue'
-import DataTable from 'primevue/datatable'
-import Column from 'primevue/column'
 import { useSubmissionsStore } from "@/stores/submissions"
 
 const submission = useSubmissionsStore()
-const showDialog = ref(false)
+const isOpen = ref(false)
+
+const columns = [
+   { accessorKey: 'createdAt', header: 'Timestamp', meta: { class: { th: 'w-[180px]!', td: 'w-[180px]!' } } }, 
+   { accessorKey: 'failure', header: 'Failure'}
+]
 </script>
 
 <style lang="scss" scoped>

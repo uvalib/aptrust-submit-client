@@ -95,14 +95,14 @@ export const useSubmissionsStore = defineStore('submission', {
             this.bags = []
             response.data.forEach( bag => {
                let bagData = { createdAt: bag.createdAt, status: bag.status }
-               let node = { key: bag.id, label: bag.name, data: bagData, children: [], type: "bag" }
+               let node = { key: bag.id, label: bag.name, data: bagData, children: [], slot: "bag" }
                if ( bag.files ) {
                   bag.files.forEach( bf => {
-                     node.children.push( {key: bf.id, label: bf.fileName, data: bf, type: "file"})
+                     node.children.push( {key: bf.id, label: bf.fileName, data: bf, slot: "file"})
                   })
                } else if (bag.aptFiles) {
                   bag.aptFiles.forEach( bf => {
-                     node.children.push( {key: bf.id, label: bf.fileName, data: bf, type: "file"})
+                     node.children.push( {key: bf.id, label: bf.fileName, data: bf, slot: "file"})
                   })   
                }
                this.bags.push(node)

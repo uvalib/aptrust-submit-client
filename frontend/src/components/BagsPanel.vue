@@ -1,14 +1,36 @@
 <template>
-   <Panel header="Bag Details">
-      <div class="wait"  v-if="submission.loadingBags" >
-         <WaitSpinner message="Loading bag data..." />
-      </div>
-      <div v-else  class="bag-info">
-          <div class="bag-summary" >
+   <UCard title="Bag Details">
+      <WaitSpinner v-if="submission.loadingBags" message="Loading bag data..." />
+      <div v-else  class="column gap-6 items-start">
+          <div class="row-between" >
             <div>{{ submission.detail.bagCount }} bag(s) containing {{ submission.detail.fileCount }} file(s)</div>
-            <div><b>Total size: {{ $formatFileSize(submission.detail.totalFileSize) }}</b></div>
+            <div class="font-bold!">Total size: {{ $formatFileSize(submission.detail.totalFileSize) }}</div>
          </div>
-         <Tree :value="submission.bags">
+         <UTree :items="submission.bags">
+            <!-- <template #bag="{ item }">
+               <dl class="bag">
+                  <dt>Bag:</dt>  
+                  <dd v-if="submission.currentStatus == 'complete'" class="link">
+                     <a :href="`${system.apTrustURL}/objects?bag_name=${slotProps.node.label }`" target="_blank">
+                        {{ item.label }}  
+                     </a>
+                     <i class="pi pi-external-link"></i>
+                  </dd>
+                  <dd v-else>{{ item.label }}  </dd>
+                  <dt>Files:</dt>  
+                  <dd>{{ item.children.length }}</dd>
+                  <dt>Status:</dt>  
+                  <dd>
+                     <div class="status">
+                        <span>{{ item.data.status[0].status }}</span>
+                     </div>
+                  </dd>
+                  <dt>Created:</dt>  
+                  <dd>{{ $formatDateTime(item.data.createdAt) }}</dd>
+               </dl>
+            </template> -->
+         </UTree>
+         <!-- <Tree :value="submission.bags">
             <template #bag="slotProps">
                <dl class="bag">
                   <dt>Bag:</dt>  
@@ -43,16 +65,14 @@
                   <dd>{{ $formatDateTime(slotProps.node.data.createdAt) }}</dd>
                </dl>
             </template>
-         </Tree>
+         </Tree> -->
       </div>
-   </Panel>
+   </UCard>
 </template>
 
 <script setup>
-import Panel from 'primevue/panel'
 import { useSubmissionsStore } from "@/stores/submissions"
 import { useSystemStore } from "@/stores/system"
-import Tree from 'primevue/tree'
 import WaitSpinner from './WaitSpinner.vue'
 
 const submission = useSubmissionsStore()
@@ -60,30 +80,30 @@ const system = useSystemStore()
 </script>
 
 <style lang="scss" scoped>
-.wait {
-   text-align: center;
-}
-dl.file, dl.bag {
-   padding: 0.5rem 1rem;
-   border: 1px solid $uva-grey-100;
-   border-radius: 0.3rem;
+dl {
    grid-template-columns: max-content 1fr;
    display: inline-grid;
    grid-column-gap: 0.5rem;
-   dd,dt {
-      padding: 0.25rem 0;
+  
+   dt {
+      font-weight: bold;
+      text-align: right;
+      padding: 0.5rem 0;
+      white-space: nowrap;
    }
+   dd {
+      margin: 0;
+      width: 100%;
+      text-align: left;
+      padding: 0.5rem 0;
+   }
+
    dd.link {
       display: flex;
       flex-flow: row nowrap;
       gap: 0.5rem;
       color: $uva-brand-blue-100;
    }
-}
-.bag-summary {
-   display: flex;
-   flex-flow: row wrap;
-   justify-content: space-between;
 }
 .status {
    display: flex;

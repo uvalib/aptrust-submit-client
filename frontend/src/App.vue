@@ -1,6 +1,6 @@
 <template>
    <UApp :toaster="toaster">
-      <UHeader mode="slideover" id="uva-header" title="UVA Library" to="https://library.virginia.edu">
+      <UHeader :toggle="false" id="uva-header" title="UVA Library" to="https://library.virginia.edu">
          <template #title>
             <div class="library-link">
                <UvaLibraryLogo />
@@ -13,7 +13,7 @@
          </template>
 
          <template #bottom>
-            <div class="p-2 row-right gap-2 bg-brand-grey-200 border-b-brand-grey-100" v-if="system.isSignedIn">
+            <div class="p-2 row-right gap-4 bg-brand-grey-200 border-b-brand-grey-100" v-if="system.isSignedIn">
                <span>Signed in as {{ system.signedInUser }}</span>
                <UButton icon="i-lucide-log-out" color="secondary" @click="system.signOut()"/> 
             </div> 
@@ -28,7 +28,7 @@
       <LibraryFooter />
    </UApp>
 
-   <UModal v-model:open="system.showError" :modal="true" :dismissible="false" title="System Error">
+   <UModal v-model:open="system.showError" :modal="true" :dismissible="false" title="System Error" @leave="errorClosed">
       <template #body>
          <div style="text-align: left" v-html="system.error"></div>
       </template>
@@ -82,7 +82,6 @@ div.library-link {
 }
 div.site-link {
    text-align: right;
-   font-size: 1.5em;
    font-weight: bold;
    a {
       text-decoration: none;
