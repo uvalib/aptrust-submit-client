@@ -55,7 +55,6 @@ watch(() => system.toast.show, (newShow) => {
       if ( system.toast.error) {
         color = "error"
       }
-      console.log("ADD TOAST")
       toast.add({
          title: system.toast.summary,
          description: system.toast.message,

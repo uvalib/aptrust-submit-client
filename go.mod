@@ -7,7 +7,7 @@ require (
 	github.com/gin-contrib/gzip v1.2.10
 	github.com/gin-gonic/contrib v0.0.0-20260101091603-d12f07a9136b
 	github.com/gin-gonic/gin v1.12.0
-	github.com/golang-jwt/jwt/v5 v5.3.1
+	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/uvalib/aptrust-submit-bus-definitions/uvaaptsbus v0.0.0-20261020170338-a7ec2c1855f8
 	gorm.io/driver/postgres v1.6.3
 	gorm.io/gorm v1.31.2

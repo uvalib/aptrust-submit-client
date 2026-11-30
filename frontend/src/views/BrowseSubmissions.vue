@@ -144,7 +144,7 @@ const resetSearchClicked = (() => {
    delete query.filter
    router.push({query})
 
-   // clear the primevue datatables filter model
+   // clear thefilter model
    for (let key in filters.value) {
       filters.value[key].value = null
    }
@@ -258,7 +258,7 @@ const pageChanged = (() => {
    min-height: 600px;
    text-align: left;
    .none {
-      color: $uva-grey-A;
+      color: var(--color-brand-grey-A);
       font-style: italic;
    }
    .status {
@@ -269,23 +269,23 @@ const pageChanged = (() => {
       align-items: center;
       gap: 0.5rem;
       padding: 0.25rem .75rem; 
-      background-color: $uva-grey-200;
-      border: 1px solid $uva-grey;
+      background-color:var(--color-brand-grey-200);
+      border: 1px solid var(--color-brand-grey);
       border-radius: 1rem;
    }
    .status.error {
-       background-color: $uva-red-A;
-       border-color: $uva-red-B;
+       background-color:var(--color-brand-red-A);
+       border-color: var(--color-brand-grey-B);
        color: white;
        font-weight: bold;
    }
    .status.pending {
-       background-color: $uva-yellow-100;
-       border-color: $uva-yellow;
+       background-color: var(--color-brand-yellow-100);
+       border-color: var(--color-brand-yellow);
    }
    .status.done {
-       background-color: $uva-green-A;
-       border-color: $uva-green-B;
+       background-color:var(--color-brand-green-A);
+       border-color: var(--color-brand-green-B);
        color: white;
        font-weight: bold;
    }

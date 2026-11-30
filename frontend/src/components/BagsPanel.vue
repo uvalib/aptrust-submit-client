@@ -1,7 +1,7 @@
 <template>
    <UCard title="Bag Details">
       <WaitSpinner v-if="submission.loadingBags" message="Loading bag data..." />
-      <div v-else  class="column gap-6 items-start">
+      <div v-else  class="column gap-6">
           <div class="row-between" >
             <div>{{ submission.detail.bagCount }} bag(s) containing {{ submission.detail.fileCount }} file(s)</div>
             <div class="font-bold!">Total size: {{ $formatFileSize(submission.detail.totalFileSize) }}</div>
@@ -98,12 +98,12 @@ dl {
       padding: 0.5rem 0;
    }
 
-   dd.link {
-      display: flex;
-      flex-flow: row nowrap;
-      gap: 0.5rem;
-      color: $uva-brand-blue-100;
-   }
+   // dd.link {
+   //    display: flex;
+   //    flex-flow: row nowrap;
+   //    gap: 0.5rem;
+   //    color: $uva-brand-blue-100;
+   // }
 }
 .status {
    display: flex;
