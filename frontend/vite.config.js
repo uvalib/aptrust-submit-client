@@ -266,15 +266,35 @@ export default defineConfig({
                   }
                }
             },
-            // tree: {
-            //    variants: {
-            //       selected: {
-            //          true: {
-            //             link: 'before:bg-brand-blue-alt-300! text-black!'
-            //          }
-            //       }
-            //    }
-            // }
+            tree: {
+               slots: {
+                  linkLabel: 'truncate w-full'
+               },
+               compoundVariants: [
+                  {
+                     selected: false,
+                     disabled: false,
+                     class: {
+                        link: [
+                           'hover:text-highlighted hover:before:bg-white',
+                           'transition-colors before:transition-colors'
+                        ]
+                     }
+                  }
+               ],
+               variants: {
+                  selected: {
+                     true: {
+                        link: 'before:bg-white! text-black!'
+                     }
+                  },
+                  size: {
+                     md: {
+                        listWithChildren: 'ms-15!',
+                     },
+                  }
+               }
+            }
          }
       })
    ],
@@ -316,7 +336,7 @@ export default defineConfig({
    css: {
       preprocessorOptions: {
          scss: {
-            api: "modern-compiler",
+            api: "modern-compiler"
          },
       }
    },

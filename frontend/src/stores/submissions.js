@@ -105,6 +105,11 @@ export const useSubmissionsStore = defineStore('submission', {
                      node.children.push( {key: bf.id, label: bf.fileName, data: bf, slot: "file"})
                   })   
                }
+               node.children.sort((a, b) => {
+                  if ( a.label < b.label ) return -1
+                  if ( a.label > b.label ) return 1
+                  return 0
+               })
                this.bags.push(node)
             })
             this.loadingBags = false

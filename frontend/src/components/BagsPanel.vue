@@ -6,12 +6,12 @@
             <div>{{ submission.detail.bagCount }} bag(s) containing {{ submission.detail.fileCount }} file(s)</div>
             <div class="font-bold!">Total size: {{ $formatFileSize(submission.detail.totalFileSize) }}</div>
          </div>
-         <UTree :items="submission.bags">
-            <!-- <template #bag="{ item }">
-               <dl class="bag">
+         <UTree :items="submission.bags" >
+            <template #bag-label="{ item }">
+               <dl class="bag border border-brand-grey-100 p-4 rounded-md w-full">
                   <dt>Bag:</dt>  
-                  <dd v-if="submission.currentStatus == 'complete'" class="link">
-                     <a :href="`${system.apTrustURL}/objects?bag_name=${slotProps.node.label }`" target="_blank">
+                  <dd v-if="submission.currentStatus == 'complete'">
+                     <a class="text-brand-blue-alt!" :href="`${system.apTrustURL}/objects?bag_name=${item.label }`" target="_blank">
                         {{ item.label }}  
                      </a>
                      <i class="pi pi-external-link"></i>
@@ -28,44 +28,20 @@
                   <dt>Created:</dt>  
                   <dd>{{ $formatDateTime(item.data.createdAt) }}</dd>
                </dl>
-            </template> -->
-         </UTree>
-         <!-- <Tree :value="submission.bags">
-            <template #bag="slotProps">
-               <dl class="bag">
-                  <dt>Bag:</dt>  
-                  <dd v-if="submission.currentStatus == 'complete'" class="link">
-                     <a :href="`${system.apTrustURL}/objects?bag_name=${slotProps.node.label }`" target="_blank">
-                        {{ slotProps.node.label }}  
-                     </a>
-                     <i class="pi pi-external-link"></i>
-                  </dd>
-                  <dd v-else>{{ slotProps.node.label }}  </dd>
-                  <dt>Files:</dt>  
-                  <dd>{{ slotProps.node.children.length }}</dd>
-                  <dt>Status:</dt>  
-                  <dd>
-                     <div class="status">
-                        <span>{{ slotProps.node.data.status[0].status }}</span>
-                     </div>
-                  </dd>
-                  <dt>Created:</dt>  
-                  <dd>{{ $formatDateTime(slotProps.node.data.createdAt) }}</dd>
-               </dl>
             </template>
-            <template #file="slotProps">
-               <dl class="file">
+            <template #file-label="{ item }">
+               <dl class="bag border border-brand-grey-100 p-4 rounded-md w-full">
                   <dt>Filename:</dt>  
-                  <dd>{{ slotProps.node.label }}</dd>
+                  <dd>{{ item.label }}</dd>
                   <dt>Size:</dt>  
-                  <dd>{{ $formatFileSize(slotProps.node.data.fileSize) }}</dd>
+                  <dd>{{ $formatFileSize(item.data.fileSize) }}</dd>
                   <dt>Hash:</dt>  
-                  <dd>{{ slotProps.node.data.hash }}</dd>
+                  <dd>{{ item.data.hash }}</dd>
                   <dt>Created:</dt>  
-                  <dd>{{ $formatDateTime(slotProps.node.data.createdAt) }}</dd>
+                  <dd>{{ $formatDateTime(item.data.createdAt) }}</dd>
                </dl>
             </template>
-         </Tree> -->
+         </UTree>
       </div>
    </UCard>
 </template>
@@ -88,14 +64,14 @@ dl {
    dt {
       font-weight: bold;
       text-align: right;
-      padding: 0.5rem 0;
+      padding: 0.1rem 0;
       white-space: nowrap;
    }
    dd {
       margin: 0;
       width: 100%;
       text-align: left;
-      padding: 0.5rem 0;
+      padding: 0.1rem 0;
    }
 
    // dd.link {
