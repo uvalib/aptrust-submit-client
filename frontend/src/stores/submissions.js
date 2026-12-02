@@ -6,6 +6,7 @@ export const useSubmissionsStore = defineStore('submission', {
    state: () => ({
       working: false,
       loadingBags: false,
+      currPage: 1,
       offset: 0,
       query: "",
       filters: [],
@@ -34,6 +35,10 @@ export const useSubmissionsStore = defineStore('submission', {
       }
    },
    actions: {
+      resetSearch() {
+         this.currPage = 1
+         this.filters = []
+      },
       getSubmissions() {
          this.working = true
          this.detail = null
@@ -70,17 +75,6 @@ export const useSubmissionsStore = defineStore('submission', {
          })
 
       },
-      resetSearch() {
-         this.page = 1
-         this.pageSize = 30 
-         this.searchHits = []
-         this.includeAutoApproved = false 
-         this.query = ""
-         this.total = 0
-         this.detail = null
-         this.filters = []
-         this.getSubmissions()
-      },
       getSubmissionDetail( identifier ) {
          this.working = true
          this.bags = null
@@ -101,16 +95,21 @@ export const useSubmissionsStore = defineStore('submission', {
             this.bags = []
             response.data.forEach( bag => {
                let bagData = { createdAt: bag.createdAt, status: bag.status }
-               let node = { key: bag.id, label: bag.name, data: bagData, children: [], type: "bag" }
+               let node = { key: bag.id, label: bag.name, data: bagData, children: [], slot: "bag" }
                if ( bag.files ) {
                   bag.files.forEach( bf => {
-                     node.children.push( {key: bf.id, label: bf.fileName, data: bf, type: "file"})
+                     node.children.push( {key: bf.id, label: bf.fileName, data: bf, slot: "file"})
                   })
                } else if (bag.aptFiles) {
                   bag.aptFiles.forEach( bf => {
-                     node.children.push( {key: bf.id, label: bf.fileName, data: bf, type: "file"})
+                     node.children.push( {key: bf.id, label: bf.fileName, data: bf, slot: "file"})
                   })   
                }
+               node.children.sort((a, b) => {
+                  if ( a.label < b.label ) return -1
+                  if ( a.label > b.label ) return 1
+                  return 0
+               })
                this.bags.push(node)
             })
             this.loadingBags = false

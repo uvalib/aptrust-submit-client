@@ -3,7 +3,7 @@
       <WaitSpinner v-if="submission.working" message="Please wait<br/>Loading submission details..." :overlay="true" />
       <template v-else>
          <h1>AP Trust Submission Detail</h1>
-         <div class="info">
+         <div class="flex flex-row flex-wrap-reverse sm:flex-wrap justify-between items-start pb-6">
             <dl>
                <dt>Submission</dt>
                <dd>{{ submission.detail.collectionName }}</dd>
@@ -20,8 +20,6 @@
                <dt>Default Storage</dt>
                <dd>{{ submission.detail.storage }}</dd>
 
-   
-
                <template v-if="submission.detail.approval">
                   <dt>Approved By</dt>
                   <dd>{{ submission.detail.approval.who }}</dd>
@@ -30,18 +28,18 @@
                </template>
                <dt>Status</dt>
                <dd>
-                  <div class="button-data">
-                     <span class="caps">{{ submission.currentStatus.replace("-", " ") }}</span>
+                  <div class="row-left gap-6">
+                     <span class="capitalize">{{ submission.currentStatus.replace("-", " ") }}</span>
                      <StatusDialog />
                   </div>
                </dd>
 
                <dt>Failures</dt>
                <dd>
-                  <div class="button-data">
-                     <span v-if="submission.detail.failures.length == 0" class="none">None</span>
+                  <div class="row-left gap-6">
+                     <span v-if="submission.detail.failures.length == 0" class="italic">None</span>
                      <template v-else>
-                        <span class="error">{{ submission.detail.failures.length }}</span>
+                        <span class="text-brand-red-B font-bold!">{{ submission.detail.failures.length }}</span>
                         <FailuresDialog />
                      </template>
                   </div>
@@ -49,10 +47,10 @@
 
                <dt>Conflicts</dt>
                <dd>
-                  <div class="button-data">
-                     <span v-if="submission.detail.conflicts.length == 0" class="none">None</span>
+                  <div class="row-left gap-6">
+                     <span v-if="submission.detail.conflicts.length == 0" class="italic">None</span>
                      <template v-else>
-                        <span class="error">{{ submission.detail.conflicts.length }}</span>
+                        <span class="text-brand-red-B font-bold!">{{ submission.detail.conflicts.length }}</span>
                         <ConflictsDialog />
                      </template>
                   </div>
@@ -74,14 +72,12 @@ import WaitSpinner from '@/components/WaitSpinner.vue'
 import StatusDialog from '@/components/StatusDialog.vue'
 import ConflictsDialog from '@/components/ConflictsDialog.vue'
 import FailuresDialog from '@/components/FailuresDialog.vue'
-import ToggleSwitch from 'primevue/toggleswitch'
 import BagsPanel from '@/components/BagsPanel.vue'
 import ApprovePanel from '@/components/ApprovePanel.vue'
 
 const submission = useSubmissionsStore()
 const system = useSystemStore()
 const route = useRoute()
-const showBags = ref(false)
 
 onBeforeMount( () => {
    submission.getSubmissionDetail( route.params.id )
@@ -94,29 +90,14 @@ const canApprove = computed( ()=> {
 })
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .details {
    margin: 0 auto 50px;
-   min-height: 600px;
-   text-align: left;
-
-   .info {
-      margin-bottom: 20px;
-      display: flex;
-      flex-flow: row wrap;
-      gap: 20px;
-      justify-content: flex-start;
-      align-items: flex-start;
-   }
-
-   .p-panel {
-      flex: 35%;
-   }
    dl {
       grid-template-columns: max-content 2fr;
       display: inline-grid;
       grid-column-gap:  2rem;
-      margin: 0;
+      margin: 0 0 25px 20px;
       flex: 60%;
 
       dt {
@@ -130,39 +111,6 @@ const canApprove = computed( ()=> {
          width: 100%;
          text-align: left;
          padding: 0.5rem 0;
-         .none {
-            font-style: italic;
-            color: $uva-grey-A;
-         }
-         .bag-summary {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-         }
-         .button-data {
-            display: flex;
-            flex-flow: row nowrap;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 30px;
-            .labeled-toggle {
-               display: flex;
-               flex-flow: row nowrap;
-               align-items: center;
-               justify-content: flex-start;
-               gap: 10px;   
-            }
-            span.caps {
-               text-transform: capitalize
-            }
-            .p-button {
-               padding: 2px 1rem;
-            }
-         }
-         .error {
-            font-weight: bold;
-            color: $uva-red-A;
-         }
       }
    }
 }

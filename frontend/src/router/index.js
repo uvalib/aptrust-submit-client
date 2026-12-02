@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useCookies } from "vue3-cookies"
-import { useToast } from "primevue/usetoast"
 import { useSystemStore } from '@/stores/system'
 
 const router = createRouter({
@@ -39,7 +38,6 @@ router.beforeEach(async (to) => {
    const system = useSystemStore()
    const { cookies } = useCookies()
    const noAuthRoutes = ["not_found", "forbidden", "expired", "signedout"]
-   useToast().removeAllGroups()
 
    // the /signedin endpoint called after authorization. it has no page itself; it just
    // processes the authorization response and redirects to the next page (or forbidden)

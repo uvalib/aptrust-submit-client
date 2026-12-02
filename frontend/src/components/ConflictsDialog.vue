@@ -1,79 +1,75 @@
 <template>
-   <Button size="small" severity="secondary" @click="showDialog = true" label="Details" iconPos="right"/>
-   <Dialog v-model:visible="showDialog" :modal="true" header="Submission Conflicts" style="width: 95%;">
-      <DataTable :value="submission.detail.conflicts" dataKey="id" v-model:expandedRows="expandedRows"
-         stripedRows showGridlines responsiveLayout="scroll" :alwaysShowPaginator="false"
-         :lazy="false" :paginator="true" :rows="30" :totalRecords="submission.detail.conflicts.length"
-         paginatorTemplate="FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink RowsPerPageDropdown"
-         currentPageReportTemplate="{first} - {last} of {totalRecords}" paginatorPosition="both"
-      >
-         <Column :expander="true" headerStyle="width: 3rem" />
-         <Column field="createdAt" header="Timestamp">
-            <template #body="slotProps">
-               {{ $formatDateTime(slotProps.data.createdAt) }}
+   <UModal v-model:open="isOpen" :modal="true" :fullscreen="true" :dismissible="false" :close="true" title="Submission Conflicts">
+      <UButton @click="isOpen = true" size="xs" color="secondary" label="Details"/>
+      <template #body>
+         <UTable :data="submission.detail.conflicts" :columns="columns" v-model:expanded="expanded" virtualize>
+            <template #expand-cell  ="{ row }">
+               <UButton color='neutral' variant='ghost' icon='i-lucide-chevron-right' aria-label='Expand' 
+                  :ui="{ leadingIcon: ['transition-transform',row.getIsExpanded() ? 'rotate-90' : '']}"
+                  @click="row.toggleExpanded()"/>
             </template>
-         </Column>
-         <Column header="Filename" >
-            <template #body="slotProps">
-               <span>{{ slotProps.data.newFile.fileName }}</span>
+            <template #expanded="{ row }">
+               <div class="row-left gap-4">
+                  <UCard title="Submission File" class="grow">
+                     <dl>
+                        <dt>Filename</dt>  
+                        <dd>{{ row.original.newFile.fileName }}</dd>
+                        <dt>Size</dt>  
+                        <dd>{{ $formatFileSize(row.original.newFile.fileSize) }}</dd>
+                        <dt>Hash</dt>  
+                        <dd>{{ row.original.newFile.hash }}</dd>
+                        <dt>Bag name</dt>  
+                        <dd>{{ row.original.newFile.bagName }}</dd>
+                     </dl>
+                  </UCard>
+                  <UCard title="Conflicting File" class="grow">
+                     <dl v-if="conflictFileExists(row.original)">
+                        <dt>Filename</dt>  
+                        <dd>{{ conflictFile(row.original).fileName }}</dd>
+                        <dt>Size</dt>  
+                        <dd>{{ $formatFileSize( conflictFile(row.original).fileSize ) }}</dd>
+                        <dt>Hash</dt>  
+                        <dd>{{ conflictFile(row.original).hash }}</dd>
+                        <dt>Bag name</dt>  
+                        <dd>{{ conflictFile(row.original).bagName }}</dd>
+                     </dl>
+                     <div v-else>Not Found</div>
+                  </UCard>
+               </div>
             </template>
-         </Column>
-         <Column field="basis" header="Type" />
-         <Column header="Conflicting Filename" >
-            <template #body="slotProps">
-               <span v-if="conflictFileExists(slotProps.data)">{{ conflictFile(slotProps.data).fileName }}</span>
+            <template #createdAt-cell="{ row }">
+               {{ $formatDateTime(row.original.createdAt) }}
+            </template>
+            <template #conflictFile-cell="{ row }">
+               <span v-if="conflictFileExists(row.original)">{{ conflictFile(row.original).fileName }}</span>
                <span v-else>Not Found</span>
             </template>
-         </Column>
-         <Column field="ignored" header="Ignored" class="centered">
-            <template #body="slotProps">
-               <span class="check pi pi-circle-fill" :class="{ignored: slotProps.data.ignored}"></span>
+            <template #ignored-cell="{ row }">
+               <div class="bg-brand-red-A check w-5 h-5 rounded-full border-2 border-black" 
+                  :class="{'bg-brand-green!': row.original.ignored}">
+               </div>
             </template>
-         </Column>
-         <template #expansion="slotProps">
-            <div class="file-details">
-               <Panel header="Submission File">
-                  <dl>
-                     <dt>Filename</dt>  
-                     <dd>{{ slotProps.data.newFile.fileName }}</dd>
-                     <dt>Size</dt>  
-                     <dd>{{ $formatFileSize(slotProps.data.newFile.fileSize) }}</dd>
-                     <dt>Hash</dt>  
-                     <dd>{{ slotProps.data.newFile.hash }}</dd>
-                     <dt>Bag name</dt>  
-                     <dd>{{ slotProps.data.newFile.bagName }}</dd>
-                  </dl>
-               </Panel>
-               <Panel header="Conflicting File">
-                  <dl v-if="conflictFileExists(slotProps.data)">
-                     <dt>Filename</dt>  
-                     <dd>{{ conflictFile(slotProps.data).fileName }}</dd>
-                     <dt>Size</dt>  
-                     <dd>{{ $formatFileSize( conflictFile(slotProps.data).fileSize ) }}</dd>
-                     <dt>Hash</dt>  
-                     <dd>{{ conflictFile(slotProps.data).hash }}</dd>
-                     <dt>Bag name</dt>  
-                     <dd>{{ conflictFile(slotProps.data).bagName }}</dd>
-                  </dl>
-                  <div v-else>Not Found</div>
-               </Panel>
-            </div>
-         </template>
-      </DataTable>       
-   </Dialog>
+         </UTable>
+      </template>
+   </UModal> 
 </template>
 
 <script setup>
-import Dialog from 'primevue/dialog'
 import { ref } from 'vue'
-import DataTable from 'primevue/datatable'
-import Column from 'primevue/column'
-import Panel from 'primevue/panel'
 import { useSubmissionsStore } from "@/stores/submissions"
 
 const submission = useSubmissionsStore()
-const showDialog = ref(false)
-const expandedRows = ref([])
+const isOpen = ref(false)
+const expanded = ref({})
+
+const columns = [
+   { accessorKey: 'expand', header: ""},
+   { accessorKey: 'createdAt', header: 'Timestamp', meta: { class: { th: 'w-[180px]!', td: 'w-[180px]!' } } }, 
+   { id: 'filename', accessorKey: 'newFile.fileName', header: 'Filename'},
+   { accessorKey: 'basis', header: 'Type'},
+   { id: 'conflictFile', header: 'Conflicting File'},
+   { accessorKey: 'ignored', header: 'Ignored', meta: { class: { th: 'w-6!', td: 'w-6!' } } }, 
+]
 
 const conflictFileExists = ( (conflict) => {
    return (conflict.aptConflict || conflict.localConflict)
@@ -87,30 +83,10 @@ const conflictFile = ( (conflict) => {
 </script>
 
 <style lang="scss" scoped>
-.file-details {
-   display: flex;
-   flex-flow: row wrap;
-   gap: 15px;
-   .p-panel {
-      flex-grow: 1;
-   }
-   dt {
-      font-weight: bold;
-   }
-   dd {
-      margin-bottom: 15px;
-   }
+dt {
+   font-weight: bold;
 }
-:deep(.check) {
-   color: $uva-red-A;
-   font-size: 1.3rem;
+dd {
+   margin: 0 0 5px 20px;
 }
-:deep(.check.ignored) {
-   color: $uva-green;
-   font-size: 1.3rem;
-}
-:deep(   .centered) {
-   text-align: center;
-}
-
 </style>
