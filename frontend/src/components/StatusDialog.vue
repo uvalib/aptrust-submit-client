@@ -2,7 +2,7 @@
    <UModal v-model:open="isOpen" :modal="true" :dismissible="false" :close="true" title="Submission Status History">
       <UButton @click="isOpen = true" size="xs" color="secondary" label="History" icon="i-lucide-history"/>
       <template #body>
-         <UTable :data="submission.detail.status" :columns="columns" virtualize>
+         <UTable :data="submission.detail.status" :columns="columns" virtualize sticky class="max-h-100">
             <template #createdAt-cell="{ row }">
                {{ $formatDateTime(row.original.createdAt) }}
             </template>

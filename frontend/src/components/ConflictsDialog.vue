@@ -2,7 +2,7 @@
    <UModal v-model:open="isOpen" :modal="true" :fullscreen="true" :dismissible="false" :close="true" title="Submission Conflicts">
       <UButton @click="isOpen = true" size="xs" color="secondary" label="Details"/>
       <template #body>
-         <UTable :data="submission.detail.conflicts" :columns="columns" v-model:expanded="expanded" virtualize>
+         <UTable :data="submission.detail.conflicts" :columns="columns" v-model:expanded="expanded" virtualize sticky class="max-h-screen">
             <template #expand-cell  ="{ row }">
                <UButton color='neutral' variant='ghost' icon='i-lucide-chevron-right' aria-label='Expand' 
                   :ui="{ leadingIcon: ['transition-transform',row.getIsExpanded() ? 'rotate-90' : '']}"

@@ -2,7 +2,7 @@
    <UModal v-model:open="isOpen" :modal="true" :dismissible="false" :close="true" title="Submission Failures">
       <UButton @click="isOpen = true" size="xs" color="secondary" label="Details"/>
       <template #body>
-         <UTable :data="submission.detail.failures" :columns="columns" virtualize>
+         <UTable :data="submission.detail.failures" :columns="columns" virtualize sticky class="max-h-100">
             <template #createdAt-cell="{ row }">
                {{ $formatDateTime(row.original.createdAt) }}
             </template>
