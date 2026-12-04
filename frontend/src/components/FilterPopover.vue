@@ -4,7 +4,7 @@
       <span class="text-left">{{ props.label }}</span>
    </UButton>
    <template #content>
-      <div class="p-4 column-close">
+      <div class="p-4 column gap-2">
          <slot></slot>
          <div class="row-right gap-2">
             <UButton color="secondary" label="Clear" size="xs" @click="clearClicked"/>
