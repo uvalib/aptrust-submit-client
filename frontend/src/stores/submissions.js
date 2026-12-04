@@ -7,7 +7,6 @@ export const useSubmissionsStore = defineStore('submission', {
       working: false,
       loadingBags: false,
       currPage: 1,
-      offset: 0,
       query: "",
       filters: [],
       includeAutoApproved: false,
@@ -57,7 +56,9 @@ export const useSubmissionsStore = defineStore('submission', {
          if ( filterParam != "") {
             params.push(`filters=${filterParam}`)    
          }
-         params.push(`start=${this.offset}`)
+
+         const offset = (this.currPage-1) * this.pageSize
+         params.push(`start=${offset}`)
          params.push(`limit=${this.pageSize}`)
          params.push(`sort=${this.sortField}`)
          params.push(`order=${this.sortOrder}`)

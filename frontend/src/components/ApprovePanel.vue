@@ -54,7 +54,7 @@ const approveClicked = (async ()=> {
    const msg = `All bags associated with this submission will be sent to APTrust. Are you sure?`
    const resp = await useConfirm("Confirm Submission", msg, "Yes", "No")
    if (resp) {
-      submission.cancel()
+      submission.approve(storage.value)
    } 
 })
 

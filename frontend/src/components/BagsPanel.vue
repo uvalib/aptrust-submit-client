@@ -11,10 +11,10 @@
                <dl class="bag border border-brand-grey-100 p-4 rounded-md w-full">
                   <dt>Bag:</dt>  
                   <dd v-if="submission.currentStatus == 'complete'">
-                     <a class="text-brand-blue-alt!" :href="`${system.apTrustURL}/objects?bag_name=${item.label }`" target="_blank">
-                        {{ item.label }}  
+                     <a class="row-left gap-2 items-center" :href="`${system.apTrustURL}/objects?bag_name=${item.label }`" target="_blank">
+                        <span>{{ item.label }}</span>
+                        <UIcon name="i-lucide-external-link" /> 
                      </a>
-                     <i class="pi pi-external-link"></i>
                   </dd>
                   <dd v-else>{{ item.label }}  </dd>
                   <dt>Files:</dt>  
@@ -73,13 +73,6 @@ dl {
       text-align: left;
       padding: 0.1rem 0;
    }
-
-   // dd.link {
-   //    display: flex;
-   //    flex-flow: row nowrap;
-   //    gap: 0.5rem;
-   //    color: $uva-brand-blue-100;
-   // }
 }
 .status {
    display: flex;

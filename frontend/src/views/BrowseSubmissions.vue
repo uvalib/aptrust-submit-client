@@ -123,7 +123,7 @@ onBeforeMount( () => {
          if (bits[0] == "client") {
             filters.value.client.value = bits[1]
          } else if (bits[0] == "status") {
-            filters.value.clstatusient.value = bits[1]
+            filters.value.status.value = bits[1]
          }
       })
    }
@@ -246,7 +246,6 @@ const perPageChanged = (() => {
    pageChanged()
 })
 const pageChanged = (() => {
-   submissionStore.offset = (submissionStore.currPage-1) * submissionStore.pageSize
    searchToQueryParams()
 })
 

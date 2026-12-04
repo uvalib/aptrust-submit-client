@@ -2,14 +2,10 @@
    <UApp :toaster="toaster">
       <UHeader :toggle="false" id="uva-header" title="UVA Library" to="https://library.virginia.edu">
          <template #title>
-            <div class="library-link">
-               <UvaLibraryLogo />
-            </div>
+            <UvaLibraryLogo class="w-55"/>
          </template>
          <template #right>
-            <div class="site-link">
-               <RouterLink to="/">AP Trust Submission</RouterLink>
-            </div>
+            <RouterLink class="text-white" to="/">AP Trust Submission</RouterLink>
          </template>
 
          <template #bottom>
@@ -76,18 +72,4 @@ const errorClosed = (() => {
 </script>
 
 <style lang="scss">
-div.library-link {
-   width: 220px;
-}
-div.site-link {
-   text-align: right;
-   font-weight: bold;
-   a {
-      text-decoration: none;
-      color: white;
-      &:hover {
-         text-decoration: underline;
-      }
-   }
-}
 </style>
